@@ -17,31 +17,31 @@ Mini Leave Management System
 This document provides an overview of the Mini Leave Management System, a full-stack application built to manage employee information and leave requests. The project consists of a Node.js backend and a React.js frontend.
 
 1) Setup Steps
-To run this application, you need to have Node.js and npm installed. You will run the backend and frontend in two separate terminals.
+   To run this application, you need to have Node.js and npm installed. You will run the backend and frontend in two separate terminals.
 
 2) Clone the repository:git clone https://github.com/Surajkumarhub/Mini-Leave-Management-Application.git
 
    cd Mini-Leave-Management-Application
 
-4) Set up the backend:
+3) Set up the backend:
 
    Navigate to the backend folder:cd leave-management-backend
 
-6) Install the dependencies:npm install
+4) Install the dependencies:npm install
 
-7) Start the server:node server.js
+5) Start the server:node server.js
 
    The backend server will run on http://localhost:3000.
 
-9) Set up the frontend:
+6) Set up the frontend:
 
    Open a new terminal and navigate to the frontend folder:cd leave-management-frontend
 
-11) Install the dependencies:npm install
+7) Install the dependencies:npm install
 
-12) Start the development server:npm run dev
+8) Start the development server:npm run dev
 
-The frontend application will run on http://localhost:5173.
+   The frontend application will run on http://localhost:5173.
 
 Assumptions
 
