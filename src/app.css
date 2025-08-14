@@ -1,4 +1,4 @@
-/* Global Reset */
+
 * {
     margin: 0;
     padding: 0;
@@ -13,7 +13,6 @@ body {
     transition: background 0.4s ease, color 0.4s ease;
 }
 
-/* Light Mode Colors */
 :root {
     --bg-color: #f8f9fb;
     --text-color: #333;
@@ -25,7 +24,6 @@ body {
     --warning-color: #f6c23e;
 }
 
-/* Dark Mode Colors */
 body.dark-mode {
     --bg-color: #1e1f26;
     --text-color: #f0f0f0;
@@ -37,13 +35,11 @@ body.dark-mode {
     --warning-color: #f7d774;
 }
 
-/* Main Container */
 .app-container {
     max-width: 1100px;
     margin: auto;
 }
 
-/* Header */
 h1 {
     text-align: center;
     color: var(--primary-color);
@@ -52,7 +48,6 @@ h1 {
     animation: fadeInDown 0.6s ease;
 }
 
-/* Section Titles */
 h2 {
     color: var(--primary-color);
     margin-bottom: 15px;
@@ -60,7 +55,6 @@ h2 {
     padding-left: 10px;
 }
 
-/* Dashboard Stats */
 .stats {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
@@ -97,7 +91,6 @@ h2 {
     animation-delay: 0.4s;
 }
 
-/* Input Fields */
 input,
 select {
     padding: 10px;
@@ -117,7 +110,6 @@ select:focus {
     box-shadow: 0px 0px 5px var(--primary-color);
 }
 
-/* Buttons */
 button {
     padding: 10px 16px;
     margin: 5px;
@@ -142,7 +134,6 @@ button.reject {
     background: var(--danger-color);
 }
 
-/* Tables */
 table {
     width: 100%;
     border-collapse: collapse;
@@ -172,7 +163,6 @@ tbody tr:hover {
     background: rgba(0, 0, 0, 0.06);
 }
 
-/* Status Labels */
 .status {
     padding: 5px 10px;
     border-radius: 8px;
@@ -195,7 +185,6 @@ tbody tr:hover {
     color: white;
 }
 
-/* Section Styling */
 section {
     background: var(--card-bg);
     padding: 20px;
@@ -205,7 +194,6 @@ section {
     animation: fadeIn 0.5s ease;
 }
 
-/* Animations */
 @keyframes fadeIn {
     from {
         opacity: 0;
