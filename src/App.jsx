@@ -1,10 +1,6 @@
-// src/App.jsx
 import React, { useEffect, useState } from "react";
 import "./App.css";
-
-// ---- API client (matches your server.js on port 3000) ----
 const BASE = "http://localhost:3000";
-
 const api = {
     addEmployee: async (payload) => {
         const res = await fetch(`${BASE}/addEmployee`, {
@@ -60,7 +56,6 @@ const api = {
     },
 };
 
-// ---- helpers ----
 const calculateWorkingDays = (startDate, endDate) => {
     // matches server logic: excludes Sat(6) & Sun(0)
     let count = 0;
@@ -73,29 +68,23 @@ const calculateWorkingDays = (startDate, endDate) => {
     }
     return count;
 };
-
 export default function App() {
     const [employees, setEmployees] = useState([]);
     const [leaves, setLeaves] = useState([]);
     const [loading, setLoading] = useState(true);
     const [busy, setBusy] = useState(false);
     const [msg, setMsg] = useState("");
-
-    // forms
     const [empForm, setEmpForm] = useState({
         name: "",
         email: "",
         department: "",
         joiningDate: "",
     });
-
     const [leaveForm, setLeaveForm] = useState({
         employeeEmail: "",
         startDate: "",
         endDate: "",
     });
-
-    // load from backend on mount
     const refresh = async () => {
         setLoading(true);
         try {
@@ -109,12 +98,9 @@ export default function App() {
             setLoading(false);
         }
     };
-
     useEffect(() => {
         refresh();
     }, []);
-
-    // add employee
     const handleAddEmployee = async () => {
         if (!empForm.name || !empForm.email || !empForm.department || !empForm.joiningDate) {
             return setMsg("Please fill all employee fields.");
@@ -132,14 +118,10 @@ export default function App() {
             setBusy(false);
         }
     };
-
-    // apply leave
-    const handleApplyLeave = async () => {
+   const handleApplyLeave = async () => {
         if (!leaveForm.employeeEmail || !leaveForm.startDate || !leaveForm.endDate) {
             return setMsg("Please fill all leave fields.");
         }
-
-        // optional client-side sanity checks (server also validates)
         const emp = employees.find((e) => e.email === leaveForm.employeeEmail);
         if (!emp) return setMsg("Employee not found.");
 
@@ -147,9 +129,7 @@ export default function App() {
         const end = new Date(leaveForm.endDate);
         if (end < start) return setMsg("End date cannot be before start date.");
         if (start < new Date(emp.joiningDate)) return setMsg("Cannot apply before joining date.");
-
         const requestedDays = calculateWorkingDays(leaveForm.startDate, leaveForm.endDate);
-
         setBusy(true);
         setMsg("Submitting leave...");
         try {
@@ -168,8 +148,6 @@ export default function App() {
             setBusy(false);
         }
     };
-
-    // approve / reject
     const handleUpdateLeave = async (leaveId, newStatus) => {
         setBusy(true);
         setMsg(`Updating leave to ${newStatus}...`);
@@ -183,8 +161,6 @@ export default function App() {
             setBusy(false);
         }
     };
-
-    // delete employee
     const handleDeleteEmployee = async (email) => {
         if (!window.confirm("Delete this employee and their leaves?")) return;
         setBusy(true);
@@ -199,7 +175,6 @@ export default function App() {
             setBusy(false);
         }
     };
-
     return (
         <div className="app">
             <h1>Mini Leave Management System</h1>
