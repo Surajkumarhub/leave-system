@@ -30,6 +30,7 @@ const calculateWorkingDays = (startDate, endDate) => {
 
 app.post('/addEmployee', async (req, res) => {
     const { name, email, department, joiningDate } = req.body;
+
     const employeeRef = db.collection('employees').doc(email);
     const doc = await employeeRef.get();
     if (doc.exists) {
@@ -57,7 +58,7 @@ app.get('/getEmployees', async (req, res) => {
 
 app.post('/applyForLeave', async (req, res) => {
     const { employeeEmail, startDate, endDate, requestedDays } = req.body;
-
+    
     const employeeRef = db.collection('employees').doc(employeeEmail);
     const employeeDoc = await employeeRef.get();
     if (!employeeDoc.exists) {
@@ -79,7 +80,7 @@ app.post('/applyForLeave', async (req, res) => {
     if (requestedDays > employee.leaveBalance) {
         return res.status(400).json({ error: `Insufficient leave balance. Requested: ${requestedDays}, Available: ${employee.leaveBalance}` });
     }
-
+    
     const leavesRef = db.collection('leaves');
     const overlappingLeaves = await leavesRef.where('employeeEmail', '==', employeeEmail)
         .where('status', '==', 'approved')
@@ -110,7 +111,7 @@ app.post('/applyForLeave', async (req, res) => {
         timestamp: new Date().toISOString()
     };
     const newLeaveRef = await db.collection('leaves').add(newLeave);
-
+    
     console.log(`Leave request submitted by ${employee.name}`);
     res.status(201).json({ id: newLeaveRef.id, ...newLeave });
 });
@@ -124,7 +125,7 @@ app.get('/getLeaves', async (req, res) => {
 
 app.post('/updateLeaveStatus', async (req, res) => {
     const { leaveId, newStatus } = req.body;
-
+    
     const leaveRef = db.collection('leaves').doc(leaveId);
     const leaveDoc = await leaveRef.get();
     if (!leaveDoc.exists) {
@@ -162,7 +163,7 @@ app.post('/deleteEmployee', async (req, res) => {
         return res.status(404).json({ error: 'Employee not found.' });
     }
     await employeeRef.delete();
-
+    
     const leavesToDelete = await db.collection('leaves').where('employeeEmail', '==', email).get();
     const batch = db.batch();
     leavesToDelete.forEach(doc => {
