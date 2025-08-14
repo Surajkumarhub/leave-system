@@ -44,6 +44,7 @@ To run this application, you need to have Node.js and npm installed. You will ru
 The frontend application will run on http://localhost:5173.
 
 Assumptions
+
 For this MVP (Minimum Viable Product), the following assumptions were made:
 
 a) In-Memory Data: All data (employees and leave requests) is stored in memory and will be lost when the backend server is restarted.
@@ -57,6 +58,7 @@ d) Leave Type: All leave is considered a single type (e.g., general leave).
 e) No Public Holidays: The application does not account for public holidays when calculating leave duration.
 
 Edge Cases Handled
+
 a) The backend API is designed to handle the following edge cases to maintain data integrity:
 
 b) Applying for leave before joining date: The system prevents an employee from applying for leave before their official joining date.
@@ -72,6 +74,7 @@ f) Invalid dates: The application validates that the leave end date is not befor
 g) Duplicate Employees: The system prevents adding an employee with an email that already exists.
 
 Potential Improvements
+
 Here are some potential improvements that could be implemented to enhance the application:
 
 a) Persistent Database: Replace the in-memory data store with a real database (e.g., MongoDB, PostgreSQL) to ensure data is saved permanently.
