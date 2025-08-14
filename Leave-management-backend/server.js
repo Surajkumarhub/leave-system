@@ -1,4 +1,3 @@
-// server.js
 const express = require('express');
 const cors = require('cors');
 const fs = require('fs');
@@ -10,30 +9,22 @@ const PORT = 3000;
 app.use(cors());
 app.use(express.json());
 
-// =========================
-// File paths for persistence
-// =========================
+
 const employeesFile = path.join(__dirname, 'employees.json');
 const leavesFile = path.join(__dirname, 'leaves.json');
 
-// Load data from JSON files or default to empty arrays
+
 let employees = fs.existsSync(employeesFile) ? JSON.parse(fs.readFileSync(employeesFile)) : [];
 let leaves = fs.existsSync(leavesFile) ? JSON.parse(fs.readFileSync(leavesFile)) : [];
 
-// Save function
 function saveData() {
     fs.writeFileSync(employeesFile, JSON.stringify(employees, null, 2));
     fs.writeFileSync(leavesFile, JSON.stringify(leaves, null, 2));
 }
-
-// Generate unique ID
 const generateId = () => Math.random().toString(36).substr(2, 9);
 
-// =========================
-// API Endpoints
-// =========================
+// API Endpoints are here
 
-// Add Employee
 app.post('/addEmployee', (req, res) => {
     const { name, email, department, joiningDate } = req.body;
 
@@ -57,12 +48,11 @@ app.post('/addEmployee', (req, res) => {
     res.status(201).json(newEmployee);
 });
 
-// Get Employees
 app.get('/getEmployees', (req, res) => {
     res.json(employees);
 });
 
-// Delete Employee
+
 app.post('/deleteEmployee', (req, res) => {
     const { email } = req.body;
     const index = employees.findIndex(emp => emp.email === email);
@@ -74,19 +64,19 @@ app.post('/deleteEmployee', (req, res) => {
     const employeeId = employees[index].id;
     employees.splice(index, 1);
 
-    // Remove associated leaves
+
     leaves = leaves.filter(leave => leave.employeeId !== employeeId);
 
     saveData();
     res.status(200).json({ message: 'Employee deleted successfully.' });
 });
 
-// Get Leaves
+
 app.get('/getLeaves', (req, res) => {
     res.json(leaves);
 });
 
-// Apply for Leave
+
 app.post('/applyForLeave', (req, res) => {
     const { employeeEmail, startDate, endDate, requestedDays } = req.body;
     const employee = employees.find(emp => emp.email === employeeEmail);
@@ -122,7 +112,7 @@ app.post('/applyForLeave', (req, res) => {
     res.status(201).json(newLeave);
 });
 
-// Update Leave Status
+
 app.post('/updateLeaveStatus', (req, res) => {
     const { leaveId, newStatus } = req.body;
     const leave = leaves.find(l => l.id === leaveId);
@@ -143,7 +133,7 @@ app.post('/updateLeaveStatus', (req, res) => {
     res.status(200).json(leave);
 });
 
-// Get Leave Balance
+
 app.get('/getLeaveBalance', (req, res) => {
     const { email } = req.query;
     const employee = employees.find(emp => emp.email === email);
@@ -157,9 +147,9 @@ app.get('/getLeaveBalance', (req, res) => {
     });
 });
 
-// =========================
-// Start Server
-// =========================
+
+//This is where server is started
+
 app.listen(PORT, () => {
     console.log(`Server running on http://localhost:${PORT}`);
 });
